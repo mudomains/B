@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️ Bophelo</title>
+
+<!-- Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<!-- Music -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://example.com/your-romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,Arial,sans-serif;overflow-x:hidden;display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#ff9a9e,#fad0c4);transition:background 1s;}
+.container{background:rgba(255,255,255,0.95);padding:30px 40px;border-radius:20px;max-width:520px;width:90%;text-align:center;position:relative;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+h1{color:#e91e63;font-size:2em;margin-bottom:30px;}
+.buttons{position:relative;height:140px;width:100%;}
+button{padding:15px 30px;border:none;border-radius:50px;font-size:1em;cursor:pointer;position:absolute;transition:all 0.25s ease;touch-action:manipulation;}
+#yesBtn{background:#4caf50;color:white;left:20%;top:40px;}
+#noBtn{background:#f44336;color:white;left:60%;top:40px;}
+#finalMessage{display:none;color:#e91e63;font-size:1.2em;margin-top:20px;line-height:1.4;}
+#shareBtn{display:none;margin-top:20px;background:#25D366;color:white;width:100%;max-width:260px;}
+#musicToggle{position:fixed;bottom:18px;right:18px;padding:12px 18px;border-radius:40px;border:none;background:rgba(0,0,0,0.75);color:white;cursor:pointer;z-index:10;backdrop-filter:blur(6px);}
+.heart{position:fixed;width:32px;height:32px;background:red;transform:rotate(45deg);animation:float 10s linear infinite;z-index:1;opacity:0.9;}
+.heart::before,.heart::after{content:"";position:absolute;width:32px;height:32px;background:red;border-radius:50%;}
+.heart::before{top:-16px;left:0;}
+.heart::after{left:-16px;top:0;}
+@keyframes float{from{transform:translateY(110vh) rotate(45deg);}to{transform:translateY(-120px) rotate(45deg);}}
+/* Confetti */
+.confetti{position:fixed;width:10px;height:10px;pointer-events:none;z-index:999;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
+/* Sparkle */
+.sparkle{position:absolute;width:6px;height:6px;background:white;border-radius:50%;box-shadow:0 0 6px #fff;pointer-events:none;animation:sparkleFade 1s forwards;}
+@keyframes sparkleFade{0%{opacity:1;}100%{opacity:0;transform:scale(2);}}
+.hintBox{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:white;padding:10px 15px;border-radius:12px;font-size:0.9em;opacity:0;transition:opacity 0.3s;z-index:20;}
+.hintBox.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Will you be my Valentine, Bophelo? ❤️</h1>
+<div class="buttons">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+<div id="finalMessage">I knew you would say yes Bophelo 💖 Can't wait to see you!</div>
+<div style="display:flex; justify-content:center;">
+<button id="shareBtn">Share on WhatsApp</button>
+</div>
+</div>
+
+<button id="musicToggle">🔊 Music</button>
+<div class="hintBox" id="hintBox"></div>
+
+<script>
+// Elements
+const noBtn=document.getElementById('noBtn'),
+      yesBtn=document.getElementById('yesBtn'),
+      finalMsg=document.getElementById('finalMessage'),
+      shareBtn=document.getElementById('shareBtn'),
+      music=document.getElementById('bgMusic'),
+      musicToggle=document.getElementById('musicToggle'),
+      hintBox=document.getElementById('hintBox');
+
+// Play music
+function startMusic(){music.play().catch(()=>{});}
+document.addEventListener('click',startMusic,{once:true});
+document.addEventListener('touchstart',startMusic,{once:true});
+musicToggle.addEventListener('click',()=>{if(music.paused){music.play();musicToggle.innerText="🔊 Music";}else{music.pause();musicToggle.innerText="🔇 Muted";}});
+
+// No button dodges cursor
+function moveNoButton(){
+  const c=document.querySelector('.buttons'),
+        x=c.clientWidth-noBtn.clientWidth,
+        y=c.clientHeight-noBtn.clientHeight,
+        rX=Math.random()*x,rY=Math.random()*y,
+        phrases=["Are you sure?","Really sure?","Think again ❤️","Don't break my heart 😢"];
+  noBtn.style.left=rX+'px'; noBtn.style.top=rY+'px';
+  noBtn.innerText=phrases[Math.floor(Math.random()*phrases.length)];
+}
+noBtn.addEventListener('mouseover',moveNoButton);
+noBtn.addEventListener('touchstart',moveNoButton);
+
+// Yes button
+yesBtn.addEventListener('click',()=>{
+  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+  finalMsg.style.display='block';
+  document.querySelector('.buttons').style.display='none';
+  shareBtn.style.display='inline-block';
+  if(typeof gtag!=='undefined')gtag('event','valentine_yes_clicked',{name:'Bophelo'});
+});
+
+// WhatsApp share
+shareBtn.addEventListener('click',()=>{
+  const msg="Hey Bophelo, will you be my Valentine? ❤️";
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+  if(typeof gtag!=='undefined')gtag('event','whatsapp_share_clicked',{name:'Bophelo'});
+});
+
+// Heart animation
+function createHeart(){
+  const h=document.createElement('div');
+  h.classList.add('heart');
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=(Math.random()*5+5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(createHeart,900);
+
+// Confetti generator
+function createConfetti(){
+  for(let i=0;i<20;i++){
+    const c=document.createElement('div');
+    c.classList.add('confetti');
+    c.style.background=`hsl(${Math.random()*360},70%,60%)`;
+    c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=(Math.random()*3+2)+'s';
+    c.style.width=(Math.random()*6+4)+'px';
+    c.style.height=(Math.random()*6+4)+'px';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3500);
+  }
+}
+
+// Sparkle generator
+function createSparkle(x,y){
+  const s=document.createElement('div');
+  s.classList.add('sparkle');
+  s.style.left=x+'px';
+  s.style.top=y+'px';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1000);
+}
+
+// Hint system
+let hintCount=0;
+function showHint(text){
+  hintBox.innerText=text;
+  hintBox.classList.add('show');
+  setTimeout(()=>hintBox.classList.remove('show'),3500);
+}
+
+// Easter Egg Tracking
+let heartClicks=0, yesHoldTimer=null, resizeShakeCount=0, konamiCode=[], cornerHoverCount=0;
+
+// 1️⃣ Heart-click mini-game
+document.body.addEventListener('click', e=>{
+  if(e.target.classList.contains('heart')){
+    heartClicks++;
+    if(heartClicks===1) showHint("Try clicking more hearts!");
+    else if(heartClicks===2) showHint("Almost there, one more!");
+    else if(heartClicks>=3){showHint("🎉 You did it! Confetti time!"); createConfetti(); heartClicks=0;}
+  }
+});
+
+// 2️⃣ Hold Yes button
+yesBtn.addEventListener('mousedown',()=>{
+  yesHoldTimer=setTimeout(()=>{showHint("💖 You're really committed!"); createConfetti();},3000);
+});
+yesBtn.addEventListener('mouseup',()=>clearTimeout(yesHoldTimer));
+yesBtn.addEventListener('touchstart',()=>{yesHoldTimer=setTimeout(()=>{showHint("💖 You're really committed!"); createConfetti();},3000);});
+yesBtn.addEventListener('touchend',()=>clearTimeout(yesHoldTimer));
+
+// 3️⃣ Shake / resize
+let lastWidth=window.innerWidth,lastHeight=window.innerHeight;
+window.addEventListener('resize',()=>{
+  if(Math.abs(window.innerWidth-lastWidth)>100||Math.abs(window.innerHeight-lastHeight)>100){
+    showHint("You can't escape love 😘"); createConfetti();
+    lastWidth=window.innerWidth; lastHeight=window.innerHeight;
+  }
+});
+
+// 4️⃣ Konami code
+const konamiSeq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+window.addEventListener('keydown',e=>{
+  konamiCode.push(e.key);
+  if(konamiCode.slice(-konamiSeq.length).join('')===konamiSeq.join('')) {
+    document.body.style.background="linear-gradient(135deg, red, orange, yellow, green, blue, purple)";
+    createConfetti();
+    showHint("🌈 Rainbow unlocked!"); konamiCode=[];
+  }
+});
+
+// 5️⃣ Corner hover
+document.querySelector('.container').addEventListener('mousemove', e=>{
+  const rect=e.target.getBoundingClientRect();
+  if(e.offsetX<50 && e.offsetY<50) {cornerHoverCount++; createSparkle(e.pageX,e.pageY);}
+  if(e.offsetX>rect.width-50 && e.offsetY<50) {cornerHoverCount++; createSparkle(e.pageX,e.pageY);}
+  if(e.offsetX<50 && e.offsetY>rect.height-50) {cornerHoverCount++; createSparkle(e.pageX,e.pageY);}
+  if(e.offsetX>rect.width-50 && e.offsetY>rect.height-50) {cornerHoverCount++; createSparkle(e.pageX,e.pageY);}
+  if(cornerHoverCount===10){showHint("❤️ Hidden love discovered!"); cornerHoverCount=0;}
+});
+</script>
+
+</body>
+</html>
+
